@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-ஆம் வகுப்பு அறிவியல் - மூன்றாம் பருவம் | பாடக்குறிப்பு</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; font-family: 'Noto Sans Tamil', 'Segoe UI', sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+  header {
+    background: var(--primary); color: #fff; padding: 1.2rem 1rem; text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  header h1 { margin: 0; font-size: 1.35rem; }
+  header p { margin: 0.3rem 0 0; font-size: 0.9rem; opacity: 0.9; }
+  .container { max-width: 960px; margin: 1.2rem auto; padding: 0 1rem 1rem; }
+  .controls {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1rem; margin-bottom: 1.2rem; display: grid; gap: 0.8rem;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .controls label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 0.25rem; }
+  .controls input, .controls select {
+    width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--border);
+    border-radius: 6px; font-size: 0.95rem;
+  }
+  .actions { display: flex; gap: 0.8rem; align-items: end; flex-wrap: wrap; }
+  button {
+    background: var(--primary); color: #fff; border: none; padding: 0.65rem 1.2rem;
+    border-radius: 6px; font-size: 0.95rem; cursor: pointer; font-weight: 600;
+  }
+  button:hover { opacity: 0.92; }
+  .lesson-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 1.2rem; }
+  .meta-table td { border: 1px solid var(--border); padding: 0.55rem 0.75rem; font-size: 0.95rem; }
+  .meta-table td.lbl { background: var(--primary-light); font-weight: 700; width: 22%; color: #115e59; }
+  h2.unit-title {
+    color: var(--primary); border-bottom: 2px solid var(--primary);
+    padding-bottom: 0.4rem; margin-top: 0; font-size: 1.25rem;
+  }
+  .section { margin-bottom: 1rem; }
+  .section h3 {
+    background: #f1f5f9; border-left: 4px solid var(--primary);
+    padding: 0.4rem 0.75rem; font-size: 1rem; margin: 0 0 0.5rem; color: #0f172a;
+  }
+  .section ul { margin: 0.2rem 0 0.2rem 1.2rem; padding: 0; }
+  .section li { margin-bottom: 0.35rem; }
+  .sign-row {
+    display: flex; justify-content: space-between; margin-top: 2.5rem;
+    padding-top: 1rem; font-weight: 600; font-size: 0.95rem;
+  }
+  .creator-credit {
+    text-align: center; margin-top: 1.5rem; padding-top: 0.8rem;
+    border-top: 1px dashed var(--border); font-size: 0.88rem;
+    font-weight: 600; color: var(--muted);
+  }
+  footer {
+    text-align: center; padding: 1rem; font-size: 0.9rem;
+    color: var(--muted); font-weight: 600;
+  }
+  @media print {
+    header, .controls, footer { display: none !important; }
+    body { background: #fff; }
+    .container { margin: 0; padding: 0; max-width: 100%; }
+    .lesson-card { border: none; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>6-ஆம் வகுப்பு அறிவியல் — மூன்றாம் பருவம் (பாடக்குறிப்பு)</h1>
+  <p>தமிழ்நாடு சமச்சீர் கல்வி | டிஜிட்டல் பாடக்குறிப்புத் திட்டம்</p>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <div>
+      <label for="unitSelect">அலகு (Unit) தேர்வு செய்க</label>
+      <select id="unitSelect" onchange="renderLesson()"></select>
+    </div>
+    <div>
+      <label for="schoolInput">பள்ளியின் பெயர்</label>
+      <input type="text" id="schoolInput" value="GHS Perungadu" oninput="renderMeta()">
+    </div>
+    <div>
+      <label for="teacherInput">ஆசிரியரின் பெயர்</label>
+      <input type="text" id="teacherInput" value="S. Nagur Gani" oninput="renderMeta()">
+    </div>
+    <div>
+      <label for="dateInput">தேதி / காலம்</label>
+      <input type="text" id="dateInput" placeholder="எ.கா: ஜனவரி 2027" oninput="renderMeta()">
+    </div>
+    <div class="actions">
+      <button onclick="window.print()">Print / PDF சேமிக்க</button>
+    </div>
+  </div>
+
+  <div class="lesson-card" id="printArea">
+    <h2 class="unit-title" id="lpTitle"></h2>
+    <table class="meta-table">
+      <tr>
+        <td class="lbl">பள்ளி</td><td id="mSchool"></td>
+        <td class="lbl">வகுப்பு & பிரிவு</td><td>6-ஆம் வகுப்பு</td>
+      </tr>
+      <tr>
+        <td class="lbl">ஆசிரியர்</td><td id="mTeacher"></td>
+        <td class="lbl">பாடம் & பருவம்</td><td>அறிவியல் — மூன்றாம் பருவம்</td>
+      </tr>
+      <tr>
+        <td class="lbl">தேதி / காலம்</td><td id="mDate" colspan="3"></td>
+      </tr>
+    </table>
+    <div id="lpContent"></div>
+    <div class="sign-row">
+      <span>பாட ஆசிரியர் கையொப்பம்</span>
+      <span>தலைமை ஆசிரியர் கையொப்பம்</span>
+    </div>
+    <div class="creator-credit">Created by S. Nagur Gani, GHS Perungadu</div>
+  </div>
+</div>
+
+<footer>
+  Created by S. Nagur Gani, GHS Perungadu
+</footer>
+
+<script>
+const LESSONS = [
+  {
+    id: 1,
+    title: "அலகு 1: காந்தவியல்",
+    objectives: [
+      "காந்தங்களின் கண்டுபிடிப்பு, வடிவங்கள் மற்றும் வகைகளை அறிந்துகொள்ளுதல்.",
+      "காந்த மற்றும் காந்தமல்லாத பொருட்களை வேறுபடுத்தி அறிதல்.",
+      "காந்தத் துருவங்களின் பண்புகள் (ஈர்த்தல் மற்றும் விலக்குதல்) பற்றிப் புரிந்துகொள்ளுதல்.",
+      "திசைகாட்டும் கருவி மற்றும் மின்காந்தத் தொடர்வண்டியின் (Maglev) செயல்பாட்டை அறிதல்."
+    ],
+    outcomes: [
+      "அன்றாடப் பொருட்களைக் காந்தப் பொருட்கள், காந்தமல்லாத பொருட்கள் என வகைப்படுத்துவர்.",
+      "காந்தத்தின் வட, தென் துருவங்களைச் சோதனை மூலம் கண்டறிவர்."
+    ],
+    tlm: "சட்டக் காந்தம், குதிரை லாடக் காந்தம், காந்த ஊசி, இரும்பு ஆணி, பிளாஸ்டிக் ஸ்கேல், காகிதம், வரைபட அட்டை.",
+    intro: "குளிர்சாதனப் பெட்டியின் (Fridge) கதவு எவ்வாறு தானாக மூடிக்கொள்கிறது? ஊசிப்பெட்டியின் மூடி ஏன் ஒட்டிக்கொள்கிறது? எனக் கேட்டுப் பாடத்தைத் தொடங்குதல்.",
+    activities: [
+      "மாணவர்களைக் குழுக்களாகப் பிரித்து, கொடுக்கப்பட்ட பொருட்களில் எவை காந்தத்தால் ஈர்க்கப்படுகின்றன எனப் பட்டியலிடச் செய்தல்.",
+      "தடையின்றித் தொங்கவிடப்பட்ட சட்டக் காந்தம் எப்போதும் வடக்கு-தெற்கு திசையில் நிற்பதைச் செய்து காட்டுதல்.",
+      "இரு காந்தங்களின் ஒத்த துருவங்கள் விலக்குவதையும், எதிரெதிர் துருவங்கள் ஈர்ப்பதையும் செயல்முறை மூலம் விளக்குதல்."
+    ],
+    evaluation: [
+      "காந்தத்தின் துருவங்கள் எங்கே அமைந்துள்ளன?",
+      "காந்தத்தால் ஈர்க்கப்படும் ஏதேனும் மூன்று பொருட்களின் பெயர்களைக் கூறுக.",
+      "இரு காந்தங்களின் வட துருவங்களை அருகே கொண்டு வந்தால் என்ன நிகழும்?"
+    ],
+    remedial: "மெல்லக் கற்கும் மாணவர்களுக்குக் காந்தத்தின் பண்புகளைச் சிறிய ஃபிளாஷ் கார்டுகள் மற்றும் நேரடிச் செயல்பாடுகள் மூலம் மீண்டும் விளக்குதல்.",
+    followup: "உங்கள் வீட்டில் காந்தம் பயன்படுத்தப்படும் 5 பொருட்களைப் பட்டியலிட்டு வரவும்."
+  },
+  {
+    id: 2,
+    title: "அலகு 2: நீர்",
+    objectives: [
+      "பூமியில் நீரின் பரவல் மற்றும் கிடைக்கும் அளவை அறிந்துகொள்ளுதல்.",
+      "நீர் சுழற்சியின் படிநிலைகளை (ஆவியாதல், குளிர்தல், மழை பொழிதல்) விளக்குதல்.",
+      "நீரைச் சிக்கனமாகப் பயன்படுத்துதல் மற்றும் மழைநீர் சேகரிப்பின் அவசியத்தை உணர்தல்."
+    ],
+    outcomes: [
+      "நீர் சுழற்சி படத்தை வரைந்து அதன் நிலைகளை விளக்குவர்.",
+      "பள்ளி மற்றும் வீட்டில் நீரைச் சேமிக்கும் வழிமுறைகளைப் பின்பற்றுவர்."
+    ],
+    tlm: "நீர் சுழற்சி வரைபடம், உலக உருண்டை (Globe), கண்ணாடி டம்ளர், ஐஸ் கட்டிகள், மழைநீர் சேகரிப்பு மாதிரி.",
+    intro: "பூமியில் 71% நீர் இருந்தாலும் ஏன் கோடைக்காலத்தில் குடிநீர் தட்டுப்பாடு ஏற்படுகிறது? என்ற சிந்தனைத் தூண்டும் கேள்வியுடன் தொடங்குதல்.",
+    activities: [
+      "உலக உருண்டையைக் காட்டி கடல் நீர் மற்றும் நன்னீரின் அளவை மாணவர்களுக்குப் புரியவைத்தல்.",
+      "கண்ணாடி டம்ளரில் ஐஸ் கட்டிகளைப் போட்டு, வெளிப்புறத்தில் நீர் துளிகள் உருவாவதைக் (ஆவி குளிர்தல்) காட்டுதல்.",
+      "நீர் பாதுகாப்பு குறித்த விழிப்புணர்வு வாசகங்களை மாணவர்களைக் கொண்டு எழுதுதல்."
+    ],
+    evaluation: [
+      "பூமியில் காணப்படும் நன்னீரின் சதவீதம் என்ன?",
+      "நீர் சுழற்சியின் முக்கியப் படிநிலைகள் யாவை?",
+      "மழைநீர் சேகரிப்பின் பயன்கள் இரண்டை எழுதுக."
+    ],
+    remedial: "நீர் சுழற்சியை எளிய படங்களுடன் கூடிய அட்டவணையின் உதவியுடன் மீண்டும் பயிற்சி அளித்தல்.",
+    followup: "உங்கள் வீட்டில் ஒரு நாளில் செலவாகும் நீரின் அளவைக் கணக்கிட்டுப் பட்டியல் தயாரிக்கவும்."
+  },
+  {
+    id: 3,
+    title: "அலகு 3: அன்றாட வாழ்வில் வேதியியல்",
+    objectives: [
+      "சோப்பு, டிடர்ஜென்ட், உரங்கள், சிமெண்ட், ஜிப்சம் மற்றும் பீனால் ஆகியவற்றின் பயன்களை அறிதல்.",
+      "இயற்கை மற்றும் செயற்கை உரங்களை வேறுபடுத்தி அறிதல்."
+    ],
+    outcomes: [
+      "அன்றாட வாழ்வில் வேதிப்பொருட்களின் முக்கியத்துவத்தை விவரிப்பர்.",
+      "ஒட்டுப் பொருட்களின் (Adhesives) வகைகளை அடையாளம் காண்பர்."
+    ],
+    tlm: "சோப்பு, டிடர்ஜென்ட், பீனால் பாட்டில், சிமெண்ட் மாதிரி, ஃபெவிகால், மண்புழு உரம் மற்றும் வேதி உரம் மாதிரிகள்.",
+    intro: "காலையில் எழுந்தது முதல் இரவு தூங்கும் வரை நாம் பயன்படுத்தும் வேதிப்பொருட்கள் என்னென்ன? என்று கேட்டு மாணவர்களின் பதில்களைக் கரும்பலகையில் எழுதுதல்.",
+    activities: [
+      "இயற்கை உரங்களுக்கும் செயற்கை உரங்களுக்கும் இடையிலான வேறுபாடுகளைக் குழு விவாதம் மூலம் தொகுத்தல்.",
+      "சோப்பு தயாரிப்பு எவ்வாறு நிகழ்கிறது என்பதை எளிய விளக்கப்படம் மூலம் விளக்குதல்."
+    ],
+    evaluation: [
+      "சிமெண்ட்டுடன் ஜிப்சம் ஏன் சேர்க்கப்படுகிறது?",
+      "ஏதேனும் இரண்டு இயற்கை உரங்களின் பெயர்களைக் கூறுக.",
+      "பீனாலின் பயன் என்ன?"
+    ],
+    remedial: "பொருட்களின் பெயர் மற்றும் அவற்றின் பயன்களைப் பொருத்துக (Match the following) பயிற்சி மூலம் நினைவுபடுத்துதல்.",
+    followup: "உங்கள் வீட்டுச் சமையலறை மற்றும் குளியலறையில் பயன்படுத்தப்படும் 5 வேதிப்பொருட்களைப் பட்டியலிடுக."
+  },
+  {
+    id: 4,
+    title: "அலகு 4: நமது சுற்றுச்சூழல்",
+    objectives: [
+      "சூழ்நிலை மண்டலத்தின் உயிருள்ள மற்றும் உயிரற்ற கூறுகளைப் புரிந்துகொள்ளுதல்.",
+      "உணவுச் சங்கிலி மற்றும் உணவு வலை ஆகியவற்றை அறிதல்.",
+      "கழிவு மேலாண்மை (3R - Reduce, Reuse, Recycle) மற்றும் மாசுபாடு குறித்து விழிப்புணர்வு பெறுதல்."
+    ],
+    outcomes: [
+      "ஒரு எளிய உணவுச் சங்கிலியை வரைந்து விளக்குவர்.",
+      "மக்கும் குப்பை, மக்காத குப்பைகளைத் தரம் பிரிப்பர்."
+    ],
+    tlm: "உணவுச் சங்கிலி வரைபடம், பச்சை மற்றும் நீல நிறக் குப்பைத் தொட்டிகளின் படங்கள், கழிவுப் பொருட்கள் மாதிரி.",
+    intro: "பள்ளி வளாகத்தில் உள்ள மரங்கள், பறவைகள், மண், நீர் ஆகியவற்றைப் பற்றிப் பேசி, இவை ஒன்றோடொன்று எவ்வாறு தொடர்புடையவை எனக் கேட்டல்.",
+    activities: [
+      "பள்ளி வளாகத்தைச் சுற்றியுள்ள கழிவுகளை மக்கும் மற்றும் மக்காத கழிவுகளாக வகைப்படுத்தும் செயல்பாடு.",
+      "மாணவர்களைப் புல், வெட்டுக்கிளி, தவளை, பாம்பு, கழுகு என நிற்கவைத்து உணவுச் சங்கிலி விளையாட்டு நடத்துதல்."
+    ],
+    evaluation: [
+      "உணவுச் சங்கிலி என்றால் என்ன? ஓர் எடுத்துக்காட்டுத் தருக.",
+      "மக்கும் குப்பைக்கு இரண்டு எடுத்துக்காட்டுகள் தருக.",
+      "ஒலி மாசுபாட்டால் ஏற்படும் விளைவுகள் யாவை?"
+    ],
+    remedial: "மக்கும் / மக்காத குப்பைகளைப் படங்கள் மூலம் மீண்டும் வகைப்படுத்தப் பயிற்சி அளித்தல்.",
+    followup: "உங்கள் பகுதியில் சுற்றுச்சூழலைப் பாதுகாக்க நீங்கள் செய்யும் 3 நல்ல பழக்கங்களை எழுதி வரவும்."
+  },
+  {
+    id: 5,
+    title: "அலகு 5: அன்றாட வாழ்வில் தாவரங்கள்",
+    objectives: [
+      "பொருளாதாரத் தாவரவியல் மற்றும் தாவரங்களின் வகைப்பாட்டை (உணவு, மருத்துவ, நார், மரக்கட்டை தாவரங்கள்) அறிதல்.",
+      "மசாலாப் பொருட்கள் மற்றும் அவற்றின் மருத்துவப் பயன்களைப் புரிந்துகொள்ளுதல்."
+    ],
+    outcomes: [
+      "உணவுத் தாவரங்கள், மருத்துவத் தாவரங்கள், நார்த் தாவரங்களை வகைப்படுத்துவர்.",
+      "அன்றாட உணவில் மசாலாப் பொருட்களின் பங்கை விளக்குவர்."
+    ],
+    tlm: "துளசி, வேம்பு, மஞ்சள், மிளகு, இலவங்கப்பட்டை, பருத்தி, சணல் மாதிரிகள்.",
+    intro: "சளி, இருமல் வந்தால் பாட்டி வீட்டு வைத்தியமாக என்னென்ன இலைகளைப் பயன்படுத்துவோம்? எனக் கேட்டுப் பாடத்தைத் தொடங்குதல்.",
+    activities: [
+      "பல்வேறு மசாலாப் பொருட்களை மாணவர்களிடம் காட்டி அவற்றின் பெயர் மற்றும் பயன்களைக் கண்டறியச் செய்தல்.",
+      "உணவு, மருத்துவம், நார், மரக்கட்டை தரும் தாவரங்களை அட்டவணைப்படுத்துதல்."
+    ],
+    evaluation: [
+      "ஏதேனும் மூன்று மருத்துவத் தாவரங்களின் பெயர்களைக் கூறுக.",
+      "நார் தரும் தாவரங்களுக்கு இரண்டு எடுத்துக்காட்டுகள் தருக.",
+      "உணவுத் தாவரங்களின் முக்கியப் பிரிவுகள் யாவை?"
+    ],
+    remedial: "தாவர மாதிரிகளைத் தொட்டு உணரச் செய்து அவற்றின் பயன்களை எளிமையாக விளக்குதல்.",
+    followup: "உங்கள் வீட்டைச் சுற்றியுள்ள 5 மருத்துவத் தாவரங்களைக் கண்டறிந்து அவற்றின் பயன்களை எழுதி வரவும்."
+  },
+  {
+    id: 6,
+    title: "அலகு 6: வன்பொருளும் மென்பொருளும்",
+    objectives: [
+      "கணினியின் வன்பொருள் (Hardware) மற்றும் மென்பொருள் (Software) கூறுகளை வேறுபடுத்தி அறிதல்.",
+      "இயக்க மென்பொருள் (System Software) மற்றும் பயன்பாட்டு மென்பொருள் (Application Software) ஆகியவற்றைப் புரிந்துகொள்ளுதல்.",
+      "கட்டற்ற மற்றும் திறந்த மூல மென்பொருட்களை (FOSS) அறிந்துகொள்ளுதல்."
+    ],
+    outcomes: [
+      "கணினியின் உள்ளீட்டு, வெளியீட்டுக் கருவிகளை வன்பொருளாக அடையாளம் காண்பர்.",
+      "மென்பொருளின் வகைகளுக்கு எடுத்துக்காட்டுகள் கூறுவர்."
+    ],
+    tlm: "கணினி / மடிக்கணினி, விசைப்பலகை (Keyboard), சுட்டி (Mouse), ப்ரொஜெக்டர் அல்லது கணினிப் பாகங்களின் வரைபடம்.",
+    intro: "மனித உடலைக் கணினியோடு ஒப்பிட்டு, உடலின் வெளிப்புற உறுப்புகள் வன்பொருள் போலவும், நம் சிந்தனைகள் மென்பொருள் போலவும் என எளிமையாக அறிமுகப்படுத்துதல்.",
+    activities: [
+      "கணினி ஆய்வகத்தில் (Hi-Tech Lab) வன்பொருள் பாகங்களை நேரடியாகக் காண்பித்தல்.",
+      "Linux/BOSS, LibreOffice போன்ற திறந்த மூல மென்பொருட்களுக்கும் கட்டண மென்பொருட்களுக்கும் உள்ள வேறுபாட்டை விளக்குதல்."
+    ],
+    evaluation: [
+      "வன்பொருள் மற்றும் மென்பொருள் — வேறுபடுத்துக.",
+      "பயன்பாட்டு மென்பொருளுக்கு இரண்டு எடுத்துக்காட்டுகள் தருக.",
+      "கட்டற்ற மற்றும் திறந்த மூல மென்பொருள் (FOSS) என்றால் என்ன?"
+    ],
+    remedial: "பட அட்டைகளைப் பயன்படுத்தி வன்பொருள் மற்றும் மென்பொருளைத் தனித்தனியே பிரித்தறியும் பயிற்சி அளித்தல்.",
+    followup: "பள்ளியின் கணினியில் உள்ள 5 வன்பொருட்கள் மற்றும் 5 மென்பொருட்களைப் பட்டியலிடவும்."
+  }
+];
+
+function init() {
+  const sel = document.getElementById('unitSelect');
+  LESSONS.forEach(l => {
+    const opt = document.createElement('option');
+    opt.value = l.id;
+    opt.textContent = l.title;
+    sel.appendChild(opt);
+  });
+  renderMeta();
+  renderLesson();
+}
+
+function renderMeta() {
+  document.getElementById('mSchool').textContent = document.getElementById('schoolInput').value || '-';
+  document.getElementById('mTeacher').textContent = document.getElementById('teacherInput').value || '-';
+  document.getElementById('mDate').textContent = document.getElementById('dateInput').value || '________________';
+}
+
+function renderLesson() {
+  const id = Number(document.getElementById('unitSelect').value);
+  const l = LESSONS.find(x => x.id === id) || LESSONS[0];
+  document.getElementById('lpTitle').textContent = l.title;
+
+  const list = arr => `<ul>${arr.map(i => `<li>${i}</li>`).join('')}</ul>`;
+  document.getElementById('lpContent').innerHTML = `
+    <div class="section"><h3>1. கற்றல் நோக்கங்கள்</h3>${list(l.objectives)}</div>
+    <div class="section"><h3>2. கற்றல் விளைவுகள்</h3>${list(l.outcomes)}</div>
+    <div class="section"><h3>3. கற்பித்தல் துணைக்கருவிகள் (TLM)</h3><p>${l.tlm}</p></div>
+    <div class="section"><h3>4. அறிமுகம் / ஆர்வமூட்டல்</h3><p>${l.intro}</p></div>
+    <div class="section"><h3>5. கற்பித்தல் - கற்றல் செயல்பாடுகள்</h3>${list(l.activities)}</div>
+    <div class="section"><h3>6. மதிப்பீடு</h3>${list(l.evaluation)}</div>
+    <div class="section"><h3>7. குறைதீர் கற்றல்</h3><p>${l.remedial}</p></div>
+    <div class="section"><h3>8. தொடர் செயல்பாடு</h3><p>${l.followup}</p></div>
+  `;
+}
+
+init();
+</script>
+</body>
+</html>
